@@ -239,6 +239,123 @@ def fetch_onbid_land(page_size: int = 30) -> list:
     print(f"[캠코-온비드 총계] {len(notices)}건 수집 완료")
     return notices
 
+def fetch_court_auction(page_size: int = 20) -> list:
+    """
+    대법원 법원경매정보(courtauction.go.kr) 물건상세검색 테스트
+    - 지역: 서울특별시(11), 경기도(41)
+    - 용도: 아파트, 토지(대지·전·답·임야 등), 다가구주택
+    """
+    url = "https://www.courtauction.go.kr/RetrieveRealEstMulDetailList.laf"
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "Referer": "https://www.courtauction.go.kr/RetrieveRealEstDetailInqSaList.laf",
+        "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+    }
+
+    # 시도 코드: 서울(11), 경기(41)
+    targets = [
+        ("11", "서울특별시"),
+        ("41", "경기도"),
+    ]
+    # 원하는 용도 키워드
+    allowed_keywords = ("아파트", "토지", "대지", "임야", "전", "답", "다가구")
+
+    notices = []
+    seen_ids = set()
+
+    for sido_code, sido_nm in targets:
+        payload = {
+            "srnID": "PNO102001",
+            "page": "default20",
+            "jiwonNm": "",
+            "mDaepyoSidoCd": sido_code,
+            "mDaepyoSiguCd": "",
+            "mDaepyoDongCd": "",
+            "lclDspslGdsLstUsgCd": "20000",   # 부동산
+            "mclDspslGdsLstUsgCd": "",
+            "sclDspslGdsLstUsgCd": "",
+            "termStartDt": NOW_KST.strftime("%Y.%m.%d"),
+            "termEndDt": (NOW_KST + timedelta(days=30)).strftime("%Y.%m.%d"),
+            "targetRow": "1",
+        }
+
+        try:
+            session = requests.Session()
+            # 먼저 메인/검색 페이지를 한 번 방문해 세션 쿠키 확보
+            session.get("https://www.courtauction.go.kr/", headers=headers, timeout=15)
+            time.sleep(1)
+
+            res = session.post(url, data=payload, headers=headers, timeout=20)
+            res.encoding = "euc-kr"  # 대법원 사이트는 euc-kr 인코딩 사용
+
+            if res.status_code != 200:
+                print(f"[법원경매 {sido_nm}] HTTP 오류: {res.status_code}")
+                continue
+
+            if "보안문자" in res.text or "자동입력" in res.text:
+                print(f"[법원경매 {sido_nm}] 보안문자(CAPTCHA) 차단 감지")
+                continue
+
+            soup = BeautifulSoup(res.text, "html.parser")
+            rows = soup.select("table.Ltbl_list tbody tr")
+
+            if not rows:
+                print(f"[법원경매 {sido_nm}] 테이블 행 없음 (응답 길이: {len(res.text)})")
+                continue
+
+            count_added = 0
+            for tr in rows:
+                tds = tr.select("td")
+                if len(tds) < 7:
+                    continue
+
+                case_no = tds[1].get_text(" ", strip=True)
+                usage = tds[2].get_text(" ", strip=True)
+                addr = tds[3].get_text(" ", strip=True)
+                price_info = tds[5].get_text(" ", strip=True)
+                date_info = tds[6].get_text(" ", strip=True)
+
+                # 용도 필터링 (아파트, 토지, 다가구만 통과)
+                if not any(kw in usage for kw in allowed_keywords):
+                    continue
+
+                item_id = f"COURT-{case_no.replace(' ', '')}"
+                if item_id in seen_ids:
+                    continue
+                seen_ids.add(item_id)
+
+                # 매각기일 추출 (YYYY.MM.DD 형식)
+                end_dt = ""
+                for part in date_info.split():
+                    if len(part) >= 10 and part[4] == "." and part[7] == ".":
+                        end_dt = part[:10].replace(".", "-")
+                        break
+
+                notices.append({
+                    "id": item_id,
+                    "agency": "법원경매",
+                    "category": "법원경매",
+                    "type": usage[:15],
+                    "region": addr.split()[:2] if addr else [sido_nm],
+                    "title": f"[{case_no}] {addr}"[:60],
+                    "status": "매각진행",
+                    "startDate": "",
+                    "endDate": end_dt,
+                    "supplyScale": price_info[:60] if price_info else "감정가/최저가 확인",
+                    "url": "https://www.courtauction.go.kr/",
+                })
+                count_added += 1
+                if count_added >= page_size:
+                    break
+
+            print(f"[법원경매 {sido_nm}] {count_added}건 수집 완료 (원본 {len(rows)}행)")
+        except Exception as e:
+            print(f"[법원경매 {sido_nm}] 호출 실패: {e}")
+
+        time.sleep(2)
+
+    print(f"[법원경매 총계] {len(notices)}건 수집 완료")
+    return notices
 
 
 
@@ -261,7 +378,9 @@ def main():
     time.sleep(2)
     ah_data = fetch_applyhome_apt(page_size=30)
     time.sleep(2)
-    onbid_land = fetch_onbid_land(page_size=30)
+        onbid_land = fetch_onbid_land(page_size=30)
+    time.sleep(2)                                                   # ← ① 추가
+    court_data = fetch_court_auction(page_size=20)                  # ← ① 추가
 
     # 수집 실패(0건)한 기관은 기존 data.json 데이터 그대로 유지
     if not lh_housing:
@@ -276,9 +395,12 @@ def main():
     if not onbid_land:
         onbid_land = [x for x in prev_notices if x.get("category") == "온비드매물"]
         print(f"[캠코-온비드] API 실패 → 기존 데이터 {len(onbid_land)}건 유지")
+    if not court_data:                                              # ← ② 추가
+        court_data = [x for x in prev_notices if x.get("category") == "법원경매"]
+        print(f"[법원경매] API 실패 → 기존 데이터 {len(court_data)}건 유지")
 
     merged = {}
-    for item in lh_housing + lh_land + ah_data + onbid_land:
+    for item in lh_housing + lh_land + ah_data + onbid_land + court_data:  # ← ③ 끝에 + court_data 추가
         merged[item["id"]] = item
     all_notices = list(merged.values())
 
@@ -290,8 +412,10 @@ def main():
             "land": len([x for x in all_notices if x["category"] == "토지분양"]),
             "applyhome": len(ah_data),
             "onbid": len(onbid_land),
+            "court": len(court_data),                               # ← ④ 추가
         },
         "notices": all_notices,
+
     }
 
     with open("data.json", "w", encoding="utf-8") as f:
