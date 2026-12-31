@@ -1,6 +1,7 @@
 import os
 import json
 import urllib.parse
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 import requests
 
@@ -123,13 +124,81 @@ def fetch_applyhome_apt(page_size: int = 30) -> list:
     return notices
 
 
+def fetch_onbid_land(page_size: int = 30) -> list:
+    # 공공데이터포털 OnbidRlstListSrvc2 상세기능명(오퍼레이션)이 다를 경우 아래 경로만 수정
+    url = "https://apis.data.go.kr/B010003/OnbidRlstListSrvc2/getRlstList"
+    params = {
+        "serviceKey": API_KEY,
+        "numOfRows": page_size,
+        "pageNo": 1,
+    }
+
+    notices = []
+    try:
+        res = requests.get(url, params=params, timeout=15)
+        res.raise_for_status()
+        text = res.text.strip()
+
+        items = []
+        if text.startswith("{") or text.startswith("["):
+            data = res.json()
+            body = data.get("response", {}).get("body", {})
+            raw_items = body.get("items", {})
+            if isinstance(raw_items, dict):
+                raw_items = raw_items.get("item", [])
+            items = raw_items if isinstance(raw_items, list) else ([raw_items] if raw_items else [])
+        else:
+            root = ET.fromstring(text)
+            for node in root.findall(".//item"):
+                item_dict = {child.tag: (child.text or "").strip() for child in node}
+                items.append(item_dict)
+
+        for item in items:
+            title = (item.get("cltrNm") or item.get("CLTR_NM") or item.get("pbctNm") or "").strip()
+            addr = (item.get("ldnmAdrs") or item.get("LDNM_ADRS") or item.get("rgnNm") or "전국").strip()
+            ctgr_nm = (item.get("ctgrFullNm") or item.get("CTGR_FULL_NM") or item.get("goodsNm") or "공매토지").strip()
+
+            # 토지/임야/대지/전/답 키워드가 들어간 매물만 우선 수집 (전체 부동산을 원하면 이 if문 제거)
+            combined_txt = f"{title} {ctgr_nm}"
+            if not any(k in combined_txt for k in ["토지", "대지", "임야", "전", "답", "잡종지", "과수원"]):
+                continue
+
+            raw_start = (item.get("pbctBegnDtm") or item.get("PBCT_BEGN_DTM") or "")[:8]
+            raw_end = (item.get("pbctClsDtm") or item.get("PBCT_CLS_DTM") or "")[:8]
+            start_dt = f"{raw_start[:4]}-{raw_start[4:6]}-{raw_start[6:]}" if len(raw_start) == 8 else ""
+            end_dt = f"{raw_end[:4]}-{raw_end[4:6]}-{raw_end[6:]}" if len(raw_end) == 8 else ""
+
+            cltr_no = item.get("cltrNo") or item.get("CLTR_NO") or item.get("pbctNo") or title[:10]
+            min_prc = item.get("minBidPrc") or item.get("MIN_BID_PRC") or "공고문 참조"
+
+            notices.append({
+                "id": f"ONBID-{cltr_no}",
+                "agency": "캠코(온비드)",
+                "category": "토지분양",
+                "type": ctgr_nm,
+                "region": addr.split()[0] if addr else "전국",
+                "title": title,
+                "status": item.get("pbctCltrStatNm") or item.get("PBCT_CLTR_STAT_NM") or "입찰중",
+                "startDate": start_dt,
+                "endDate": end_dt,
+                "supplyScale": f"최저입찰가 {min_prc}" if str(min_prc).isdigit() else str(min_prc),
+                "url": "https://www.onbid.co.kr/",
+            })
+        print(f"[캠코-온비드] {len(notices)}건 수집 완료 (원본 {len(items)}건)")
+    except Exception as e:
+        print(f"[캠코-온비드] API 호출 실패: {e}")
+
+    return notices
+
+
 def main():
     lh_housing = fetch_lh_notices(page_size=30, target_type="주택")
     lh_land = fetch_lh_notices(page_size=20, target_type="토지")
     ah_data = fetch_applyhome_apt(page_size=30)
+    onbid_land = fetch_onbid_land(page_size=30)
 
     merged = {}
-    for item in lh_housing + lh_land + ah_data:
+    for item in lh_housing + lh_land + ah_data + onbid_land:
         merged[item["id"]] = item
     all_notices = list(merged.values())
 
@@ -140,6 +209,7 @@ def main():
             "lh": len([x for x in all_notices if x["agency"] == "LH" and x["category"] != "토지분양"]),
             "land": len([x for x in all_notices if x["category"] == "토지분양"]),
             "applyhome": len(ah_data),
+            "onbid": len(onbid_land),
         },
         "notices": all_notices,
     }
