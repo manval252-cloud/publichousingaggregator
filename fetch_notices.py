@@ -227,8 +227,7 @@ def fetch_onbid_land(page_size: int = 30) -> list:
         time.sleep(2)                                                                        
 
     print(f"[캠코-온비드 총계] {len(notices)}건 수집 완료")                                 
-    return notices                                                                            
-
+    return notices
 
 
 
