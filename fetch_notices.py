@@ -14,14 +14,15 @@ if not RAW_API_KEY:
 API_KEY = urllib.parse.unquote(RAW_API_KEY)
 
 
-def fetch_lh_notices(page_size: int = 30) -> list:
+def fetch_lh_notices(page_size: int = 30, target_type: str = "주택") -> list:
     url = "https://apis.data.go.kr/B552555/lhLeaseNoticeInfo1/lhLeaseNoticeInfo1"
     params = {
         "serviceKey": API_KEY,
         "PG_SZ": page_size,
         "PAGE": 1,
-        "PAN_SS": "공고중",
     }
+    if target_type == "토지":
+        params["UPP_AIS_TP_CD"] = "01"
 
     notices = []
     try:
@@ -37,23 +38,34 @@ def fetch_lh_notices(page_size: int = 30) -> list:
                     break
 
         for item in ds_list:
+            upp_nm = item.get("UPP_AIS_TP_NM", "")
+            ais_nm = item.get("AIS_TP_CD_NM", "")
             start_dt = item.get("PAN_NT_ST_DT", "").replace(".", "-")
             end_dt = item.get("CLSG_DT", "").replace(".", "-")
+
+            if "토지" in upp_nm or "토지" in ais_nm or target_type == "토지":
+                category = "토지분양"
+            elif "분양" in upp_nm:
+                category = "공공분양"
+            else:
+                category = "공공임대"
+
             notices.append({
                 "id": f"LH-{item.get('PAN_ID', '')}",
                 "agency": "LH",
-                "category": "공공분양" if "분양" in item.get("UPP_AIS_TP_NM", "") else "공공임대",
-                "type": item.get("AIS_TP_CD_NM") or item.get("UPP_AIS_TP_NM") or "공공주택",
+                "category": category,
+                "type": ais_nm or upp_nm or category,
                 "region": item.get("CNP_CD_NM", "전국"),
                 "title": item.get("PAN_NM", "").strip(),
                 "status": item.get("PAN_SS", "공고중"),
                 "startDate": start_dt,
                 "endDate": end_dt,
+                "supplyScale": "토지/필지 공고문 참조" if category == "토지분양" else "공고문 참조",
                 "url": item.get("DTL_URL", "https://apply.lh.or.kr/"),
             })
-        print(f"[LH] {len(notices)}건 수집 완료")
+        print(f"[LH-{target_type}] {len(notices)}건 수집 완료")
     except Exception as e:
-        print(f"[LH] API 호출 실패: {e}")
+        print(f"[LH-{target_type}] API 호출 실패: {e}")
 
     return notices
 
@@ -112,17 +124,24 @@ def fetch_applyhome_apt(page_size: int = 30) -> list:
 
 
 def main():
-    lh_data = fetch_lh_notices(page_size=30)
+    lh_housing = fetch_lh_notices(page_size=30, target_type="주택")
+    lh_land = fetch_lh_notices(page_size=20, target_type="토지")
     ah_data = fetch_applyhome_apt(page_size=30)
+
+    merged = {}
+    for item in lh_housing + lh_land + ah_data:
+        merged[item["id"]] = item
+    all_notices = list(merged.values())
 
     combined = {
         "updatedAt": NOW_KST.strftime("%Y-%m-%d %H:%M:%S KST"),
         "counts": {
-            "total": len(lh_data) + len(ah_data),
-            "lh": len(lh_data),
+            "total": len(all_notices),
+            "lh": len([x for x in all_notices if x["agency"] == "LH" and x["category"] != "토지분양"]),
+            "land": len([x for x in all_notices if x["category"] == "토지분양"]),
             "applyhome": len(ah_data),
         },
-        "notices": lh_data + ah_data,
+        "notices": all_notices,
     }
 
     with open("data.json", "w", encoding="utf-8") as f:
