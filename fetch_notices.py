@@ -126,15 +126,20 @@ def fetch_applyhome_apt(page_size: int = 30) -> list:
 
 def fetch_onbid_land(page_size: int = 30) -> list:
     url = "https://apis.data.go.kr/B010003/OnbidRlstListSrvc2/getRlstCltrList2"
+    today_str = NOW_KST.strftime("%Y%m%d")
+    end_str = (NOW_KST + timedelta(days=30)).strftime("%Y%m%d")
+
     params = {
         "serviceKey": API_KEY,
         "pageNo": 1,
         "numOfRows": 10,
         "resultType": "json",
-        "prptDivCd": "0007",  # 압류재산, 기타일반재산, 국유재산
+        "prptDivCd": "0007",            # 압류재산 1개만 먼저 테스트
         "bidDivCd": "0001",             # 인터넷 입찰
         "dspsMthodCd": "0001",          # 매각
         "cltrUsgLclsCtgrId": "10000",   # 부동산
+        "bidPrdYmdStart": today_str,    # 오늘부터
+        "bidPrdYmdEnd": end_str,        # 30일 이내 입찰 물건
     }
 
     notices = []
