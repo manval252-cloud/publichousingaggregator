@@ -160,17 +160,18 @@ def fetch_onbid_land(page_size: int = 30) -> list:
             res.raise_for_status()
             data = res.json()
 
-                        body = data.get("response", {}).get("body", data.get("body", {}))
+            body = data.get("response", {}).get("body", data.get("body", {}))  # ← data = 와 같은 세로줄!
             raw_items = body.get("items", {})
             if isinstance(raw_items, dict):
                 raw_items = raw_items.get("item", [])
             items = raw_items if isinstance(raw_items, list) else ([raw_items] if raw_items else [])
 
-            if items:                                                        
-                print(f"[캠코-온비드 샘플 키] {list(items[0].keys())}")       
-                print(f"[캠코-온비드 샘플 1건] {items[0]}")                   
+            if items:
+                print(f"[캠코-온비드 샘플 키] {list(items[0].keys())}")
+                print(f"[캠코-온비드 샘플 1건] {items[0]}")
 
             count_added = 0
+
             for item in items:
                 title = (
 
