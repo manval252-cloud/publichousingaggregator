@@ -138,6 +138,7 @@ def fetch_onbid_land(page_size: int = 30) -> list:
         res = requests.get(url, params=params, timeout=15)
         res.raise_for_status()
         text = res.text.strip()
+        print("[캠코-온비드 원본 응답]", text[:500]) 
 
         items = []
         if text.startswith("{") or text.startswith("["):
