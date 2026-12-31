@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01 00:34:53 KST",
+  "updatedAt": "2027-01-01 00:41:23 KST",
   "counts": {
     "total": 90,
     "lh": 21,
@@ -49,6 +49,19 @@
       "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021271&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
     },
     {
+      "id": "LH-BN-0008269",
+      "agency": "LH",
+      "category": "토지분양",
+      "type": "토지",
+      "region": "경기도",
+      "title": "의왕고천 상업용지 공급공고",
+      "status": "공고중",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-18",
+      "supplyScale": "토지/필지 공고문 참조",
+      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=BN-0008269&ccrCnntSysDsCd=01&uppAisTpCd=01&aisTpCd=01&mi=1062"
+    },
+    {
       "id": "LH-BN-0008294",
       "agency": "LH",
       "category": "토지분양",
@@ -86,19 +99,6 @@
       "endDate": "2027-01-18",
       "supplyScale": "토지/필지 공고문 참조",
       "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=BN-0008270&ccrCnntSysDsCd=01&uppAisTpCd=01&aisTpCd=01&mi=1062"
-    },
-    {
-      "id": "LH-BN-0008269",
-      "agency": "LH",
-      "category": "토지분양",
-      "type": "토지",
-      "region": "경기도",
-      "title": "의왕고천 상업용지 공급공고",
-      "status": "공고중",
-      "startDate": "2026-12-31",
-      "endDate": "2027-01-18",
-      "supplyScale": "토지/필지 공고문 참조",
-      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=BN-0008269&ccrCnntSysDsCd=01&uppAisTpCd=01&aisTpCd=01&mi=1062"
     },
     {
       "id": "LH-BN-0008283",
