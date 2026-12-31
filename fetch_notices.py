@@ -220,14 +220,15 @@ def fetch_onbid_land(page_size: int = 30) -> list:
                 })
                 count_added += 1
 
-                        print(f"[캠코-온비드 {code_nm}] {count_added}건 수집 완료 (원본 {len(items)}건)")
-        except Exception as e:
-            print(f"[캠코-온비드 {code_nm}] API 호출 실패: {e}")
+            print(f"[캠코-온비드 {code_nm}] {count_added}건 수집 완료 (원본 {len(items)}건)")  
+        except Exception as e:                                                                
+            print(f"[캠코-온비드 {code_nm}] API 호출 실패: {e}")                             
 
-        time.sleep(2)
+        time.sleep(2)                                                                        
 
-    print(f"[캠코-온비드 총계] {len(notices)}건 수집 완료")
-    return notices
+    print(f"[캠코-온비드 총계] {len(notices)}건 수집 완료")                                 
+    return notices                                                                            
+
 
 
 
