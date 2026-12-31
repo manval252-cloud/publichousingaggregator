@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31 17:12:53 KST",
+  "updatedAt": "2026-12-31 17:16:21 KST",
   "counts": {
     "total": 71,
     "lh": 21,
@@ -191,6 +191,71 @@
       "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021274&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
     },
     {
+      "id": "LH-2015122300021269",
+      "agency": "LH",
+      "category": "공공임대",
+      "type": "매입임대",
+      "region": "세종특별자치시",
+      "title": "[기존임차인]세종시 분양전환형 든든전세주택 입주자 모집공고",
+      "status": "공고중",
+      "startDate": "2026-12-30",
+      "endDate": "2027-01-13",
+      "supplyScale": "공고문 참조",
+      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021269&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+    },
+    {
+      "id": "LH-2015122300021268",
+      "agency": "LH",
+      "category": "공공임대",
+      "type": "매입임대",
+      "region": "세종특별자치시",
+      "title": "세종시 분양전환형 든든전세주택 입주자 모집공고",
+      "status": "정정공고중",
+      "startDate": "2026-12-30",
+      "endDate": "2027-01-13",
+      "supplyScale": "공고문 참조",
+      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021268&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+    },
+    {
+      "id": "LH-2015122300021267",
+      "agency": "LH",
+      "category": "공공임대",
+      "type": "매입임대",
+      "region": "전북특별자치도",
+      "title": "[정정공고][전북지역본부]2026년 4차 신혼·신생아 매입임대주택Ⅱ(전세형) 예비입주자 모집공고",
+      "status": "공고중",
+      "startDate": "2026-12-30",
+      "endDate": "2027-01-06",
+      "supplyScale": "공고문 참조",
+      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021267&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+    },
+    {
+      "id": "LH-2015122300021266",
+      "agency": "LH",
+      "category": "공공임대",
+      "type": "매입임대",
+      "region": "전북특별자치도",
+      "title": "[정정공고][전북지역본부]2026년 4차 신혼·신생아 매입임대주택Ⅰ 예비입주자 모집공고",
+      "status": "공고중",
+      "startDate": "2026-12-30",
+      "endDate": "2027-01-06",
+      "supplyScale": "공고문 참조",
+      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021266&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+    },
+    {
+      "id": "LH-2015122300021265",
+      "agency": "LH",
+      "category": "공공임대",
+      "type": "매입임대",
+      "region": "전북특별자치도",
+      "title": "[정정공고][전북지역본부]2026년 4차 청년매입임대주택 예비입주자 모집공고",
+      "status": "공고중",
+      "startDate": "2026-12-30",
+      "endDate": "2027-01-06",
+      "supplyScale": "공고문 참조",
+      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021265&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+    },
+    {
       "id": "LH-2015122300021260",
       "agency": "LH",
       "category": "공공임대",
@@ -269,71 +334,6 @@
       "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021245&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
     },
     {
-      "id": "LH-2015122300021269",
-      "agency": "LH",
-      "category": "공공임대",
-      "type": "매입임대",
-      "region": "세종특별자치시",
-      "title": "[기존임차인]세종시 분양전환형 든든전세주택 입주자 모집공고",
-      "status": "공고중",
-      "startDate": "2026-12-30",
-      "endDate": "2027-01-13",
-      "supplyScale": "공고문 참조",
-      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021269&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
-    },
-    {
-      "id": "LH-2015122300021268",
-      "agency": "LH",
-      "category": "공공임대",
-      "type": "매입임대",
-      "region": "세종특별자치시",
-      "title": "세종시 분양전환형 든든전세주택 입주자 모집공고",
-      "status": "정정공고중",
-      "startDate": "2026-12-30",
-      "endDate": "2027-01-13",
-      "supplyScale": "공고문 참조",
-      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021268&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
-    },
-    {
-      "id": "LH-2015122300021267",
-      "agency": "LH",
-      "category": "공공임대",
-      "type": "매입임대",
-      "region": "전북특별자치도",
-      "title": "[정정공고][전북지역본부]2026년 4차 신혼·신생아 매입임대주택Ⅱ(전세형) 예비입주자 모집공고",
-      "status": "공고중",
-      "startDate": "2026-12-30",
-      "endDate": "2027-01-06",
-      "supplyScale": "공고문 참조",
-      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021267&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
-    },
-    {
-      "id": "LH-2015122300021266",
-      "agency": "LH",
-      "category": "공공임대",
-      "type": "매입임대",
-      "region": "전북특별자치도",
-      "title": "[정정공고][전북지역본부]2026년 4차 신혼·신생아 매입임대주택Ⅰ 예비입주자 모집공고",
-      "status": "공고중",
-      "startDate": "2026-12-30",
-      "endDate": "2027-01-06",
-      "supplyScale": "공고문 참조",
-      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021266&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
-    },
-    {
-      "id": "LH-2015122300021265",
-      "agency": "LH",
-      "category": "공공임대",
-      "type": "매입임대",
-      "region": "전북특별자치도",
-      "title": "[정정공고][전북지역본부]2026년 4차 청년매입임대주택 예비입주자 모집공고",
-      "status": "공고중",
-      "startDate": "2026-12-30",
-      "endDate": "2027-01-06",
-      "supplyScale": "공고문 참조",
-      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021265&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
-    },
-    {
       "id": "LH-2015122300021249",
       "agency": "LH",
       "category": "공공임대",
@@ -345,32 +345,6 @@
       "endDate": "2027-01-13",
       "supplyScale": "공고문 참조",
       "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021249&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=48&mi=1026"
-    },
-    {
-      "id": "LH-2015122300021259",
-      "agency": "LH",
-      "category": "공공임대",
-      "type": "매입임대",
-      "region": "강원특별자치도",
-      "title": "[강원지역본부] 26년 4차 신혼신생아1 매입임대주택 예비자 모집공고",
-      "status": "공고중",
-      "startDate": "2026-12-30",
-      "endDate": "2027-01-13",
-      "supplyScale": "공고문 참조",
-      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021259&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
-    },
-    {
-      "id": "LH-2015122300021254",
-      "agency": "LH",
-      "category": "공공임대",
-      "type": "매입임대",
-      "region": "강원특별자치도",
-      "title": "[강원지역본부] 26년 4차 기숙사형 청년주택 예비자 모집공고",
-      "status": "공고중",
-      "startDate": "2026-12-30",
-      "endDate": "2027-01-13",
-      "supplyScale": "공고문 참조",
-      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021254&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
     },
     {
       "id": "LH-2015122300021264",
@@ -399,6 +373,32 @@
       "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021263&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
     },
     {
+      "id": "LH-2015122300021259",
+      "agency": "LH",
+      "category": "공공임대",
+      "type": "매입임대",
+      "region": "강원특별자치도",
+      "title": "[강원지역본부] 26년 4차 신혼신생아1 매입임대주택 예비자 모집공고",
+      "status": "공고중",
+      "startDate": "2026-12-30",
+      "endDate": "2027-01-13",
+      "supplyScale": "공고문 참조",
+      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021259&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+    },
+    {
+      "id": "LH-2015122300021254",
+      "agency": "LH",
+      "category": "공공임대",
+      "type": "매입임대",
+      "region": "강원특별자치도",
+      "title": "[강원지역본부] 26년 4차 기숙사형 청년주택 예비자 모집공고",
+      "status": "공고중",
+      "startDate": "2026-12-30",
+      "endDate": "2027-01-13",
+      "supplyScale": "공고문 참조",
+      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021254&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
+    },
+    {
       "id": "LH-BN-0008296",
       "agency": "LH",
       "category": "토지분양",
@@ -412,19 +412,6 @@
       "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=BN-0008296&ccrCnntSysDsCd=01&uppAisTpCd=01&aisTpCd=01&mi=1062"
     },
     {
-      "id": "LH-BN-0008293",
-      "agency": "LH",
-      "category": "토지분양",
-      "type": "토지",
-      "region": "강원특별자치도",
-      "title": "강원지역본부 보유잔지(지구 외 잔여지) 입찰 공급 공고",
-      "status": "공고중",
-      "startDate": "2026-12-30",
-      "endDate": "2027-01-20",
-      "supplyScale": "토지/필지 공고문 참조",
-      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=BN-0008293&ccrCnntSysDsCd=01&uppAisTpCd=01&aisTpCd=01&mi=1062"
-    },
-    {
       "id": "LH-BN-0008295",
       "agency": "LH",
       "category": "토지분양",
@@ -436,6 +423,19 @@
       "endDate": "2027-11-30",
       "supplyScale": "토지/필지 공고문 참조",
       "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=BN-0008295&ccrCnntSysDsCd=01&uppAisTpCd=01&aisTpCd=01&mi=1062"
+    },
+    {
+      "id": "LH-BN-0008293",
+      "agency": "LH",
+      "category": "토지분양",
+      "type": "토지",
+      "region": "강원특별자치도",
+      "title": "강원지역본부 보유잔지(지구 외 잔여지) 입찰 공급 공고",
+      "status": "공고중",
+      "startDate": "2026-12-30",
+      "endDate": "2027-01-20",
+      "supplyScale": "토지/필지 공고문 참조",
+      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=BN-0008293&ccrCnntSysDsCd=01&uppAisTpCd=01&aisTpCd=01&mi=1062"
     },
     {
       "id": "LH-BN-0008297",
