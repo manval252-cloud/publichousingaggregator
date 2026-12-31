@@ -376,7 +376,7 @@ def main():
     time.sleep(2)
     lh_land = fetch_lh_notices(page_size=20, target_type="토지")
     time.sleep(2)
-    ah_data = fetch_applyhome(page_size=30)
+    ah_data = fetch_applyhome_apt(page_size=30)
     onbid_land = fetch_onbid_land(page_size=30)   
     time.sleep(2)
     court_data = fetch_court_auction(page_size=20)
