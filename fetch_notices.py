@@ -146,9 +146,10 @@ def fetch_onbid_land(page_size: int = 30) -> list:
         items = []
         if text.startswith("{") or text.startswith("["):
             data = res.json()
-            if text.startswith("{") or text.startswith("["):
+        if text.startswith("{") or text.startswith("["):
             data = res.json()
             print("[캠코-온비드 JSON 구조]", str(data)[:600])
+
             # 공공데이터포털 JSON 응답 구조 유연 대응
             body = data.get("response", {}).get("body", data.get("body", {}))
             raw_items = body.get("items", {})
