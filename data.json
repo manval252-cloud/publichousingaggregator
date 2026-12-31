@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-31 17:25:45 KST",
+  "updatedAt": "2026-12-31 17:31:59 KST",
   "counts": {
-    "total": 71,
+    "total": 77,
     "lh": 21,
-    "land": 20,
+    "land": 26,
     "applyhome": 30,
-    "onbid": 0
+    "onbid": 6
   },
   "notices": [
     {
@@ -930,6 +930,84 @@
       "endDate": "2026-12-23",
       "supplyScale": "173세대",
       "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000447&pblancNo=2026000447"
+    },
+    {
+      "id": "ONBID-2020-11444-010",
+      "agency": "캠코(온비드)",
+      "category": "토지분양",
+      "type": "임야",
+      "region": "전북특별자치도 김제시",
+      "title": "전북특별자치도 김제시 서암동 248-20",
+      "status": "입찰중",
+      "startDate": "",
+      "endDate": "",
+      "supplyScale": "공고문 참조",
+      "url": "https://www.onbid.co.kr/"
+    },
+    {
+      "id": "ONBID-2023-03690-006",
+      "agency": "캠코(온비드)",
+      "category": "토지분양",
+      "type": "오피스텔",
+      "region": "전남광주통합특별시 광산구",
+      "title": "전남광주통합특별시 광산구 쌍암동 694-74  윤진리안채 제4층 제402호",
+      "status": "입찰중",
+      "startDate": "",
+      "endDate": "",
+      "supplyScale": "공고문 참조",
+      "url": "https://www.onbid.co.kr/"
+    },
+    {
+      "id": "ONBID-2023-05356-008",
+      "agency": "캠코(온비드)",
+      "category": "토지분양",
+      "type": "임야",
+      "region": "인천광역시 영종구",
+      "title": "인천광역시 영종구 을왕동 산92-16  (공유지분 2분의 1)",
+      "status": "입찰중",
+      "startDate": "",
+      "endDate": "",
+      "supplyScale": "공고문 참조",
+      "url": "https://www.onbid.co.kr/"
+    },
+    {
+      "id": "ONBID-2023-05356-009",
+      "agency": "캠코(온비드)",
+      "category": "토지분양",
+      "type": "임야",
+      "region": "인천광역시 영종구",
+      "title": "인천광역시 영종구 을왕동 산92-6",
+      "status": "입찰중",
+      "startDate": "",
+      "endDate": "",
+      "supplyScale": "공고문 참조",
+      "url": "https://www.onbid.co.kr/"
+    },
+    {
+      "id": "ONBID-2023-05960-005",
+      "agency": "캠코(온비드)",
+      "category": "토지분양",
+      "type": "잡종지",
+      "region": "경기도 양주시",
+      "title": "경기도 양주시 광적면 광석리 430-10",
+      "status": "입찰중",
+      "startDate": "",
+      "endDate": "",
+      "supplyScale": "공고문 참조",
+      "url": "https://www.onbid.co.kr/"
+    },
+    {
+      "id": "ONBID-2023-08340-003",
+      "agency": "캠코(온비드)",
+      "category": "토지분양",
+      "type": "임야",
+      "region": "경기도 의정부시",
+      "title": "경기도 의정부시 자일동 산25  , 산25-3",
+      "status": "입찰중",
+      "startDate": "",
+      "endDate": "",
+      "supplyScale": "공고문 참조",
+      "url": "https://www.onbid.co.kr/"
     }
   ]
 }
