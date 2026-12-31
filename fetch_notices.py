@@ -129,9 +129,9 @@ def fetch_onbid_land(page_size: int = 30) -> list:
     params = {
         "serviceKey": API_KEY,
         "pageNo": 1,
-        "numOfRows": page_size,
+        "numOfRows": 10,
         "resultType": "json",
-        "prptDivCd": "0007,0005,0010",  # 압류재산, 기타일반재산, 국유재산
+        "prptDivCd": "0007",  # 압류재산, 기타일반재산, 국유재산
         "bidDivCd": "0001",             # 인터넷 입찰
         "dspsMthodCd": "0001",          # 매각
         "cltrUsgLclsCtgrId": "10000",   # 부동산
