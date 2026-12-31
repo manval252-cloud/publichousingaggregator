@@ -129,99 +129,98 @@ def fetch_onbid_land(page_size: int = 30) -> list:
     today_str = NOW_KST.strftime("%Y%m%d")
     end_str = (NOW_KST + timedelta(days=30)).strftime("%Y%m%d")
 
-    params = {
-        "serviceKey": API_KEY,
-        "pageNo": 1,
-        "numOfRows": 10,
-        "resultType": "json",
-        "prptDivCd": "0007",            # 압류재산
-        "bidDivCd": "0001",             # 인터넷 입찰
-        "dspsMthodCd": "0001",          # 매각
-        "pvctTrgtYn": "N",              # 수의계약 가능 여부
-        "cltrUsgLclsCtgrId": "10000",   # 부동산
-        "bidPrdYmdStart": today_str,    # 오늘부터
-        "bidPrdYmdEnd": end_str,        # 30일 이내
-    }
-
-
+    # 재산유형별 개별 호출 (한 번에 묶어 호출 시 504 타임아웃 방지)
+    # 0007: 압류재산, 0010: 국유재산, 0005: 기타일반재산, 0002: 공유재산
+    prpt_codes = [
+        ("0007", "압류재산"),
+        ("0010", "국유재산"),
+        ("0005", "기타일반재산"),
+    ]
 
     notices = []
-    try:
-        res = requests.get(url, params=params, timeout=45)
-        res.raise_for_status()
-        text = res.text.strip()
+    seen_ids = set()
 
-        items = []
-        if text.startswith("{") or text.startswith("["):
-            data = res.json()
-        if text.startswith("{") or text.startswith("["):
-            data = res.json()
-            print("[캠코-온비드 JSON 구조]", str(data)[:600])
+    for code, code_nm in prpt_codes:
+        params = {
+            "serviceKey": API_KEY,
+            "pageNo": 1,
+            "numOfRows": page_size,
+            "resultType": "json",
+            "prptDivCd": code,
+            "bidDivCd": "0001",             # 인터넷 입찰
+            "dspsMthodCd": "0001",          # 매각
+            "pvctTrgtYn": "N",              # 수의계약 가능 여부
+            "cltrUsgLclsCtgrId": "10000",   # 부동산 전체
+            "bidPrdYmdStart": today_str,    # 오늘부터
+            "bidPrdYmdEnd": end_str,        # 30일 이내
+        }
 
-            # 공공데이터포털 JSON 응답 구조 유연 대응
+        try:
+            res = requests.get(url, params=params, timeout=45)
+            res.raise_for_status()
+            data = res.json()
+
             body = data.get("response", {}).get("body", data.get("body", {}))
             raw_items = body.get("items", {})
             if isinstance(raw_items, dict):
                 raw_items = raw_items.get("item", [])
             items = raw_items if isinstance(raw_items, list) else ([raw_items] if raw_items else [])
-        else:
-            print("[캠코-온비드 원본 응답]", text[:500])
-            root = ET.fromstring(text)
-            for node in root.findall(".//item"):
-                item_dict = {child.tag: (child.text or "").strip() for child in node}
-                items.append(item_dict)
 
-        for item in items:
-            # 응답 필드명 유연 매핑 (소문자/camelCase/대문자 모두 대응)
-            title = (
-                item.get("onbidCltrNm")
-                or item.get("cltrNm")
-                or item.get("CLTR_NM")
-                or ""
-            ).strip()
-            sido = (item.get("lctnSdnm") or "").strip()
-            sgg = (item.get("lctnSggnm") or "").strip()
-            region = sido if sido else (item.get("ldnmAdrs", "전국").split()[0] if item.get("ldnmAdrs") else "전국")
-            ctgr_nm = (
-                item.get("cltrUsgSclsCtgrNm")
-                or item.get("cltrUsgMclsCtgrNm")
-                or item.get("ctgrFullNm")
-                or "공매토지"
-            ).strip()
+            count_added = 0
+            for item in items:
+                title = (
+                    item.get("onbidCltrNm")
+                    or item.get("cltrNm")
+                    or item.get("CLTR_NM")
+                    or ""
+                ).strip()
+                sido = (item.get("lctnSdnm") or "").strip()
+                sgg = (item.get("lctnSggnm") or "").strip()
+                region = sido if sido else (item.get("ldnmAdrs", "전국").split()[0] if item.get("ldnmAdrs") else "전국")
+                ctgr_nm = (
+                    item.get("cltrUsgSclsCtgrNm")
+                    or item.get("cltrUsgMclsCtgrNm")
+                    or item.get("ctgrFullNm")
+                    or code_nm
+                ).strip()
 
-            # 토지 관련 매물만 필터링 (전체 부동산을 보고 싶으면 이 3줄을 주석 처리하세요)
-            combined_txt = f"{title} {ctgr_nm}"
-            if not any(k in combined_txt for k in ["토지", "대지", "임야", "전", "답", "잡종지", "과수원", "용지", "도로", "하천", "목장"]):
-                continue
+                cltr_no = item.get("cltrMngNo") or item.get("cltrNo") or item.get("pbctNo") or title[:12]
+                item_id = f"ONBID-{cltr_no}"
+                if item_id in seen_ids:
+                    continue
+                seen_ids.add(item_id)
 
-            raw_start = str(item.get("bidPrdYmdStart") or item.get("pbctBegnDtm") or "")[:8]
-            raw_end = str(item.get("bidPrdYmdEnd") or item.get("pbctClsDtm") or "")[:8]
-            start_dt = f"{raw_start[:4]}-{raw_start[4:6]}-{raw_start[6:]}" if len(raw_start) == 8 else ""
-            end_dt = f"{raw_end[:4]}-{raw_end[4:6]}-{raw_end[6:]}" if len(raw_end) == 8 else ""
+                raw_start = str(item.get("bidPrdYmdStart") or item.get("pbctBegnDtm") or "")[:8]
+                raw_end = str(item.get("bidPrdYmdEnd") or item.get("pbctClsDtm") or "")[:8]
+                start_dt = f"{raw_start[:4]}-{raw_start[4:6]}-{raw_start[6:]}" if len(raw_start) == 8 else ""
+                end_dt = f"{raw_end[:4]}-{raw_end[4:6]}-{raw_end[6:]}" if len(raw_end) == 8 else ""
 
-            cltr_no = item.get("cltrMngNo") or item.get("cltrNo") or item.get("pbctNo") or title[:12]
-            min_prc = item.get("lowstBidPrc") or item.get("minBidPrc") or "공고문 참조"
-            if str(min_prc).isdigit():
-                min_prc = f"최저 {int(min_prc):,}원"
+                min_prc = item.get("lowstBidPrc") or item.get("minBidPrc") or "공고문 참조"
+                if str(min_prc).isdigit():
+                    min_prc = f"최저 {int(min_prc):,}원"
 
-            notices.append({
-                "id": f"ONBID-{cltr_no}",
-                "agency": "캠코(온비드)",
-                "category": "토지분양",
-                "type": ctgr_nm,
-                "region": f"{sido} {sgg}".strip() if sgg else region,
-                "title": title,
-                "status": item.get("pbctCltrStatNm") or "입찰중",
-                "startDate": start_dt,
-                "endDate": end_dt,
-                "supplyScale": str(min_prc),
-                "url": "https://www.onbid.co.kr/",
-            })
-        print(f"[캠코-온비드] {len(notices)}건 수집 완료 (원본 {len(items)}건)")
-    except Exception as e:
-        print(f"[캠코-온비드] API 호출 실패: {e}")
+                notices.append({
+                    "id": item_id,
+                    "agency": "캠코(온비드)",
+                    "category": "온비드매물",  # ← 토지분양 대신 별도 탭으로 분리
+                    "type": f"{code_nm} · {ctgr_nm}",
+                    "region": f"{sido} {sgg}".strip() if sgg else region,
+                    "title": title,
+                    "status": item.get("pbctCltrStatNm") or "입찰중",
+                    "startDate": start_dt,
+                    "endDate": end_dt,
+                    "supplyScale": str(min_prc),
+                    "url": "https://www.onbid.co.kr/",
+                })
+                count_added += 1
 
+            print(f"[캠코-온비드 {code_nm}] {count_added}건 수집 완료 (원본 {len(items)}건)")
+        except Exception as e:
+            print(f"[캠코-온비드 {code_nm}] API 호출 실패: {e}")
+
+    print(f"[캠코-온비드 총계] {len(notices)}건 수집 완료")
     return notices
+
 
 
 
