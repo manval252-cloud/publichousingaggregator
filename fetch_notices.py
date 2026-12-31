@@ -123,6 +123,28 @@ def fetch_applyhome_apt(page_size: int = 30) -> list:
 
     return notices
 
+def filter_onbid_metro(onbid_items: list) -> list:
+    allowed_regions = ("서울", "경기")
+    allowed_usages = ("아파트", "토지", "대지", "임야", "전", "답", "다가구")
+
+    filtered = []
+    for item in onbid_items:
+        region = item.get("region", "")
+        type_text = item.get("type", "")
+        title = item.get("title", "")
+
+        if not any(r in region for r in allowed_regions):
+            continue
+        if not any(u in type_text or u in title for u in allowed_usages):
+            continue
+
+        copied = dict(item)
+        copied["id"] = f"{item['id']}-METRO"
+        copied["category"] = "온비드(수도권)"
+        filtered.append(copied)
+
+    print(f"[온비드(수도권)] {len(filtered)}건 필터링 완료 (서울·경기 / 아파트·토지·다가구)")
+    return filtered
 
 def fetch_onbid_land(page_size: int = 30) -> list:
     url = "https://apis.data.go.kr/B010003/OnbidRlstListSrvc2/getRlstCltrList2"
@@ -377,9 +399,7 @@ def main():
     lh_land = fetch_lh_notices(page_size=20, target_type="토지")
     time.sleep(2)
     ah_data = fetch_applyhome_apt(page_size=30)
-    onbid_land = fetch_onbid_land(page_size=30)   
-    time.sleep(2)
-    court_data = fetch_court_auction(page_size=20)
+    onbid_land = fetch_onbid_land(page_size=50)
 
     # 수집 실패(0건)한 기관은 기존 data.json 데이터 그대로 유지
     if not lh_housing:
@@ -394,12 +414,17 @@ def main():
     if not onbid_land:
         onbid_land = [x for x in prev_notices if x.get("category") == "온비드매물"]
         print(f"[캠코-온비드] API 실패 → 기존 데이터 {len(onbid_land)}건 유지")
-    if not court_data:                                              # ← ② 추가
-        court_data = [x for x in prev_notices if x.get("category") == "법원경매"]
-        print(f"[법원경매] API 실패 → 기존 데이터 {len(court_data)}건 유지")
+        if not onbid_land:
+        onbid_land = [x for x in prev_notices if x.get("category") == "온비드매물"]
+        print(f"[캠코-온비드] API 실패 → 기존 데이터 {len(onbid_land)}건 유지")
+
+    onbid_metro = filter_onbid_metro(onbid_land)
+    if not onbid_metro:
+        onbid_metro = [x for x in prev_notices if x.get("category") == "온비드(수도권)"]
+        print(f"[온비드(수도권)] 결과 없음 → 기존 데이터 {len(onbid_metro)}건 유지")
 
     merged = {}
-    for item in lh_housing + lh_land + ah_data + onbid_land + court_data:  # ← ③ 끝에 + court_data 추가
+    for item in lh_housing + lh_land + ah_data + onbid_land + onbid_metro:
         merged[item["id"]] = item
     all_notices = list(merged.values())
 
@@ -411,10 +436,9 @@ def main():
             "land": len([x for x in all_notices if x["category"] == "토지분양"]),
             "applyhome": len(ah_data),
             "onbid": len(onbid_land),
-            "court": len(court_data),                               # ← ④ 추가
+            "onbid_metro": len(onbid_metro),
         },
         "notices": all_notices,
-
     }
 
     with open("data.json", "w", encoding="utf-8") as f:
