@@ -129,12 +129,10 @@ def fetch_onbid_land(page_size: int = 30) -> list:
     today_str = NOW_KST.strftime("%Y%m%d")
     end_str = (NOW_KST + timedelta(days=30)).strftime("%Y%m%d")
 
-    # 재산유형별 개별 호출 (한 번에 묶어 호출 시 504 타임아웃 방지)
-    # 0007: 압류재산, 0010: 국유재산, 0005: 기타일반재산, 0002: 공유재산
     prpt_codes = [
+        ("0005", "기타일반재산"),
         ("0007", "압류재산"),
         ("0010", "국유재산"),
-        ("0005", "기타일반재산"),
     ]
 
     notices = []
@@ -147,12 +145,12 @@ def fetch_onbid_land(page_size: int = 30) -> list:
             "numOfRows": page_size,
             "resultType": "json",
             "prptDivCd": code,
-            "bidDivCd": "0001",             # 인터넷 입찰
-            "dspsMthodCd": "0001",          # 매각
-            "pvctTrgtYn": "N",              # 수의계약 가능 여부
-            "cltrUsgLclsCtgrId": "10000",   # 부동산 전체
-            "bidPrdYmdStart": today_str,    # 오늘부터
-            "bidPrdYmdEnd": end_str,        # 30일 이내
+            "bidDivCd": "0001",
+            "dspsMthodCd": "0001",
+            "pvctTrgtYn": "N",
+            "cltrUsgLclsCtgrId": "10000",
+            "bidPrdYmdStart": today_str,
+            "bidPrdYmdEnd": end_str,
         }
 
         try:
@@ -160,74 +158,87 @@ def fetch_onbid_land(page_size: int = 30) -> list:
             res.raise_for_status()
             data = res.json()
 
-            body = data.get("response", {}).get("body", data.get("body", {}))  # ← data = 와 같은 세로줄!
+            body = data.get("response", {}).get("body", data.get("body", {}))
             raw_items = body.get("items", {})
             if isinstance(raw_items, dict):
                 raw_items = raw_items.get("item", [])
             items = raw_items if isinstance(raw_items, list) else ([raw_items] if raw_items else [])
 
-            if items:
-                print(f"[캠코-온비드 샘플 키] {list(items[0].keys())}")
-                print(f"[캠코-온비드 샘플 1건] {items[0]}")
-
             count_added = 0
-
             for item in items:
                 title = (
-
                     item.get("onbidCltrNm")
                     or item.get("cltrNm")
-                    or item.get("CLTR_NM")
                     or ""
                 ).strip()
                 sido = (item.get("lctnSdnm") or "").strip()
                 sgg = (item.get("lctnSggnm") or "").strip()
-                region = sido if sido else (item.get("ldnmAdrs", "전국").split()[0] if item.get("ldnmAdrs") else "전국")
+                emd = (item.get("lctnEmdNm") or "").strip()
+                region = f"{sido} {sgg} {emd}".strip() if (sido or sgg) else "전국"
+
                 ctgr_nm = (
                     item.get("cltrUsgSclsCtgrNm")
                     or item.get("cltrUsgMclsCtgrNm")
-                    or item.get("ctgrFullNm")
                     or code_nm
                 ).strip()
 
-                cltr_no = item.get("cltrMngNo") or item.get("cltrNo") or item.get("pbctNo") or title[:12]
+                cltr_no = item.get("cltrMngNo") or item.get("onbidCltrno") or item.get("pbctNo") or title[:12]
                 item_id = f"ONBID-{cltr_no}"
                 if item_id in seen_ids:
                     continue
                 seen_ids.add(item_id)
 
-                raw_start = str(item.get("bidPrdYmdStart") or item.get("pbctBegnDtm") or "")[:8]
-                raw_end = str(item.get("bidPrdYmdEnd") or item.get("pbctClsDtm") or "")[:8]
+                # 실제 키 이름으로 입찰 시작/마감일 매핑
+                raw_start = str(item.get("cltrBidBgngDt") or "")[:8]
+                raw_end = str(item.get("cltrBidEndDt") or "")[:8]
                 start_dt = f"{raw_start[:4]}-{raw_start[4:6]}-{raw_start[6:]}" if len(raw_start) == 8 else ""
                 end_dt = f"{raw_end[:4]}-{raw_end[4:6]}-{raw_end[6:]}" if len(raw_end) == 8 else ""
 
-                min_prc = item.get("lowstBidPrc") or item.get("minBidPrc") or "공고문 참조"
+                # 감정평가액, 최저입찰가, 유찰횟수, 면적 조합
+                details = []
+                apsl_amt = item.get("apslEvlAmt")
+                min_prc = item.get("lowstBidPrcIndctCont") or item.get("frstBidPrc")
+                usbd_nft = item.get("usbdNft")
+                land_sqms = item.get("landSqms")
+                bld_sqms = item.get("bldSqms")
+
                 if str(min_prc).isdigit():
-                    min_prc = f"최저 {int(min_prc):,}원"
+                    details.append(f"최저 {int(min_prc):,}원")
+                if str(apsl_amt).isdigit():
+                    details.append(f"감정 {int(apsl_amt):,}원")
+                if usbd_nft is not None and str(usbd_nft).isdigit():
+                    details.append(f"유찰 {usbd_nft}회")
+                if land_sqms:
+                    details.append(f"토지 {land_sqms}㎡")
+                if bld_sqms:
+                    details.append(f"건물 {bld_sqms}㎡")
+
+                supply_scale = " · ".join(details) if details else "공고문 참조"
 
                 notices.append({
                     "id": item_id,
                     "agency": "캠코(온비드)",
-                    "category": "온비드매물",  # ← 토지분양 대신 별도 탭으로 분리
+                    "category": "온비드매물",
                     "type": f"{code_nm} · {ctgr_nm}",
-                    "region": f"{sido} {sgg}".strip() if sgg else region,
+                    "region": region,
                     "title": title,
-                    "status": item.get("pbctCltrStatNm") or "입찰중",
+                    "status": item.get("pbctStatNm") or "입찰중",
                     "startDate": start_dt,
                     "endDate": end_dt,
-                    "supplyScale": str(min_prc),
+                    "supplyScale": supply_scale,
                     "url": "https://www.onbid.co.kr/",
                 })
                 count_added += 1
 
-            print(f"[캠코-온비드 {code_nm}] {count_added}건 수집 완료 (원본 {len(items)}건)")  
-        except Exception as e:                                                                
-            print(f"[캠코-온비드 {code_nm}] API 호출 실패: {e}")                             
+            print(f"[캠코-온비드 {code_nm}] {count_added}건 수집 완료 (원본 {len(items)}건)")
+        except Exception as e:
+            print(f"[캠코-온비드 {code_nm}] API 호출 실패: {e}")
 
-        time.sleep(2)                                                                        
+        time.sleep(2)
 
-    print(f"[캠코-온비드 총계] {len(notices)}건 수집 완료")                                 
+    print(f"[캠코-온비드 총계] {len(notices)}건 수집 완료")
     return notices
+
 
 
 
