@@ -223,12 +223,39 @@ def fetch_onbid_land(page_size: int = 30) -> list:
 
 
 
+import time  # 파일 상단 import 목록에 추가
 
 def main():
+    # 기존 data.json이 있으면 불러와서 실패한 기관 데이터 보존용으로 사용
+    prev_notices = []
+    if os.path.exists("data.json"):
+        try:
+            with open("data.json", "r", encoding="utf-8") as f:
+                prev_notices = json.load(f).get("notices", [])
+        except Exception:
+            prev_notices = []
+
     lh_housing = fetch_lh_notices(page_size=30, target_type="주택")
+    time.sleep(2)
     lh_land = fetch_lh_notices(page_size=20, target_type="토지")
+    time.sleep(2)
     ah_data = fetch_applyhome_apt(page_size=30)
+    time.sleep(2)
     onbid_land = fetch_onbid_land(page_size=30)
+
+    # 수집 실패(0건)한 기관은 기존 data.json 데이터 그대로 유지
+    if not lh_housing:
+        lh_housing = [x for x in prev_notices if x.get("agency") == "LH" and x.get("category") != "토지분양"]
+        print(f"[LH-주택] API 실패 → 기존 데이터 {len(lh_housing)}건 유지")
+    if not lh_land:
+        lh_land = [x for x in prev_notices if x.get("agency") == "LH" and x.get("category") == "토지분양"]
+        print(f"[LH-토지] API 실패 → 기존 데이터 {len(lh_land)}건 유지")
+    if not ah_data:
+        ah_data = [x for x in prev_notices if x.get("agency") == "청약홈"]
+        print(f"[청약홈] API 실패 → 기존 데이터 {len(ah_data)}건 유지")
+    if not onbid_land:
+        onbid_land = [x for x in prev_notices if x.get("category") == "온비드매물"]
+        print(f"[캠코-온비드] API 실패 → 기존 데이터 {len(onbid_land)}건 유지")
 
     merged = {}
     for item in lh_housing + lh_land + ah_data + onbid_land:
@@ -251,6 +278,7 @@ def main():
         json.dump(combined, f, ensure_ascii=False, indent=2)
 
     print(f"총 {combined['counts']['total']}건 data.json 저장 완료 ({combined['updatedAt']})")
+
 
 
 if __name__ == "__main__":
