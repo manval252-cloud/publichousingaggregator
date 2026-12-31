@@ -129,9 +129,6 @@ def fetch_onbid_land(page_size: int = 30) -> list:
     today_str = NOW_KST.strftime("%Y%m%d")
     end_str = (NOW_KST + timedelta(days=30)).strftime("%Y%m%d")
 
-        today_str = NOW_KST.strftime("%Y%m%d")
-    end_str = (NOW_KST + timedelta(days=30)).strftime("%Y%m%d")
-
     params = {
         "serviceKey": API_KEY,
         "pageNo": 1,
@@ -145,6 +142,7 @@ def fetch_onbid_land(page_size: int = 30) -> list:
         "bidPrdYmdStart": today_str,    # 오늘부터
         "bidPrdYmdEnd": end_str,        # 30일 이내
     }
+
 
 
     notices = []
