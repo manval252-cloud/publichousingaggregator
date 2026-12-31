@@ -414,7 +414,7 @@ def main():
     if not onbid_land:
         onbid_land = [x for x in prev_notices if x.get("category") == "온비드매물"]
         print(f"[캠코-온비드] API 실패 → 기존 데이터 {len(onbid_land)}건 유지")
-        if not onbid_land:
+    if not onbid_land:
         onbid_land = [x for x in prev_notices if x.get("category") == "온비드매물"]
         print(f"[캠코-온비드] API 실패 → 기존 데이터 {len(onbid_land)}건 유지")
 
