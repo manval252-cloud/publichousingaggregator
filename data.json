@@ -1,11 +1,12 @@
 {
-  "updatedAt": "2026-12-31 22:05:01 KST",
+  "updatedAt": "2027-01-01 00:18:34 KST",
   "counts": {
     "total": 112,
     "lh": 21,
     "land": 20,
     "applyhome": 30,
-    "onbid": 41
+    "onbid": 41,
+    "court": 0
   },
   "notices": [
     {
@@ -111,6 +112,19 @@
       "endDate": "2026-12-31",
       "supplyScale": "토지/필지 공고문 참조",
       "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=BN-0008283&ccrCnntSysDsCd=01&uppAisTpCd=01&aisTpCd=01&mi=1062"
+    },
+    {
+      "id": "LH-2015122300021275",
+      "agency": "LH",
+      "category": "공공임대",
+      "type": "영구임대",
+      "region": "전북특별자치도",
+      "title": "전주시(전주평화1,전주평화4) 영구임대주택 예비입주자 모집 공고(공고일:2027.01.01.)",
+      "status": "공고중",
+      "startDate": "2026-12-31",
+      "endDate": "2027-12-31",
+      "supplyScale": "공고문 참조",
+      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021275&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026"
     },
     {
       "id": "LH-BN-0008292",
@@ -384,19 +398,6 @@
       "endDate": "2027-01-13",
       "supplyScale": "공고문 참조",
       "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021259&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
-    },
-    {
-      "id": "LH-2015122300021254",
-      "agency": "LH",
-      "category": "공공임대",
-      "type": "매입임대",
-      "region": "강원특별자치도",
-      "title": "[강원지역본부] 26년 4차 기숙사형 청년주택 예비자 모집공고",
-      "status": "공고중",
-      "startDate": "2026-12-30",
-      "endDate": "2027-01-13",
-      "supplyScale": "공고문 참조",
-      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021254&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026"
     },
     {
       "id": "LH-BN-0008296",
