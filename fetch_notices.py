@@ -139,7 +139,7 @@ def fetch_onbid_land(page_size: int = 30) -> list:
 
     notices = []
     try:
-        res = requests.get(url, params=params, timeout=15)
+        res = requests.get(url, params=params, timeout=45)
         res.raise_for_status()
         text = res.text.strip()
 
