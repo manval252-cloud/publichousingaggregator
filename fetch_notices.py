@@ -15,7 +15,7 @@ API_KEY = urllib.parse.unquote(RAW_API_KEY)
 
 
 def fetch_lh_notices(page_size: int = 30, target_type: str = "주택") -> list:
-    url = "https://apis.data.go.kr/B552555/lhLeaseNoticeInfo1/lhLeaseNoticeInfo1"
+    url = "https://apis.data.go.kr/B552555/lhLeaseNoticeSplInfo1/lhLeaseNoticeSplInfo1"
     params = {
         "serviceKey": API_KEY,
         "PG_SZ": page_size,
