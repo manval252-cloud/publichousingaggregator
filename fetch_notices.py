@@ -126,7 +126,7 @@ def fetch_applyhome_apt(page_size: int = 30) -> list:
 
 def fetch_onbid_land(page_size: int = 30) -> list:
     # 공공데이터포털 OnbidRlstListSrvc2 상세기능명(오퍼레이션)이 다를 경우 아래 경로만 수정
-    url = "https://apis.data.go.kr/B010003/OnbidRlstListSrvc2/getRlstList"
+    url = "https://apis.data.go.kr/B010003/OnbidRlstListSrvc2/getRlstCltrList2"
     params = {
         "serviceKey": API_KEY,
         "numOfRows": page_size,
