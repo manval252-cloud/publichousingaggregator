@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01 20:39:47 KST",
+  "updatedAt": "2027-01-02 20:28:25 KST",
   "counts": {
     "total": 90,
     "lh": 21,
@@ -504,19 +504,6 @@
       "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=BN-0008177&ccrCnntSysDsCd=01&uppAisTpCd=01&aisTpCd=01&mi=1062"
     },
     {
-      "id": "LH-BN-0008279",
-      "agency": "LH",
-      "category": "토지분양",
-      "type": "토지",
-      "region": "경상남도",
-      "title": "밀양나노융합 국가산업단지 단독주택용지 재공급 공고(3년 무이자 할부)",
-      "status": "공고중",
-      "startDate": "2026-12-23",
-      "endDate": "2027-01-21",
-      "supplyScale": "토지/필지 공고문 참조",
-      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=BN-0008279&ccrCnntSysDsCd=01&uppAisTpCd=01&aisTpCd=01&mi=1062"
-    },
-    {
       "id": "LH-BN-0008281",
       "agency": "LH",
       "category": "토지분양",
@@ -541,6 +528,19 @@
       "endDate": "2027-01-21",
       "supplyScale": "토지/필지 공고문 참조",
       "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=BN-0008280&ccrCnntSysDsCd=01&uppAisTpCd=01&aisTpCd=01&mi=1062"
+    },
+    {
+      "id": "LH-BN-0008279",
+      "agency": "LH",
+      "category": "토지분양",
+      "type": "토지",
+      "region": "경상남도",
+      "title": "밀양나노융합 국가산업단지 단독주택용지 재공급 공고(3년 무이자 할부)",
+      "status": "공고중",
+      "startDate": "2026-12-23",
+      "endDate": "2027-01-21",
+      "supplyScale": "토지/필지 공고문 참조",
+      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=BN-0008279&ccrCnntSysDsCd=01&uppAisTpCd=01&aisTpCd=01&mi=1062"
     },
     {
       "id": "AH-2026820016",
@@ -940,9 +940,9 @@
       "region": "전북특별자치도 전주시 완산구 석구동",
       "title": "전북특별자치도 전주시 완산구 석구동 230-4 답",
       "status": "입찰준비중",
-      "startDate": "2027-01-25",
-      "endDate": "2027-01-28",
-      "supplyScale": "최저 85,178,431원 · 감정 160,278,250원 · 유찰 3회 · 토지 918.5㎡",
+      "startDate": "2027-02-01",
+      "endDate": "2027-02-04",
+      "supplyScale": "최저 80,139,125원 · 감정 160,278,250원 · 유찰 3회 · 토지 918.5㎡",
       "url": "https://www.onbid.co.kr/"
     },
     {
@@ -953,9 +953,9 @@
       "region": "전북특별자치도 전주시 완산구 평화동3가",
       "title": "전북특별자치도 전주시 완산구 평화동3가 342-1 답",
       "status": "입찰준비중",
-      "startDate": "2027-01-25",
-      "endDate": "2027-01-28",
-      "supplyScale": "최저 7,833,439원 · 감정 14,740,000원 · 유찰 3회 · 토지 53.6㎡",
+      "startDate": "2027-02-01",
+      "endDate": "2027-02-04",
+      "supplyScale": "최저 7,370,000원 · 감정 14,740,000원 · 유찰 3회 · 토지 53.6㎡",
       "url": "https://www.onbid.co.kr/"
     },
     {
@@ -966,9 +966,9 @@
       "region": "전북특별자치도 전주시 완산구 평화동3가",
       "title": "전북특별자치도 전주시 완산구 평화동3가 342-2 답",
       "status": "입찰준비중",
-      "startDate": "2027-01-25",
-      "endDate": "2027-01-28",
-      "supplyScale": "최저 16,020,553원 · 감정 30,145,500원 · 유찰 3회 · 토지 101.5㎡",
+      "startDate": "2027-02-01",
+      "endDate": "2027-02-04",
+      "supplyScale": "최저 15,072,750원 · 감정 30,145,500원 · 유찰 3회 · 토지 101.5㎡",
       "url": "https://www.onbid.co.kr/"
     },
     {
@@ -979,9 +979,9 @@
       "region": "전북특별자치도 전주시 완산구 평화동3가",
       "title": "전북특별자치도 전주시 완산구 평화동3가 343 답",
       "status": "입찰준비중",
-      "startDate": "2027-01-25",
-      "endDate": "2027-01-28",
-      "supplyScale": "최저 41,734,087원 · 감정 78,530,050원 · 유찰 3회 · 토지 296.9㎡",
+      "startDate": "2027-02-01",
+      "endDate": "2027-02-04",
+      "supplyScale": "최저 39,265,025원 · 감정 78,530,050원 · 유찰 3회 · 토지 296.9㎡",
       "url": "https://www.onbid.co.kr/"
     },
     {
